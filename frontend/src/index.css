@@ -1,0 +1,122 @@
+/* frontend/src/index.css - responsive layout + simple modern look */
+
+:root{
+  --max-width: 1000px;
+  --accent: #2563eb;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --page-bg: #f5f7fb;
+  --radius: 10px;
+}
+
+/* Page */
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--page-bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Container */
+.container{
+  max-width: var(--max-width);
+  margin: 28px auto;
+  padding: 20px;
+}
+
+/* Header */
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+.brand{ font-size:28px; margin:0; }
+.header-right{ display:flex; gap:10px; align-items:center; }
+.user-email{ color:var(--muted); font-size:14px; }
+
+/* Buttons */
+.btn{
+  padding:8px 12px;
+  border-radius:8px;
+  border:0;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.small{ padding:6px 10px; font-size:14px; background:#111827; }
+
+/* Card */
+.card{
+  background:var(--card-bg);
+  padding:16px;
+  border-radius:var(--radius);
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+}
+
+/* Auth grid (two columns on desktop, one column on mobile) */
+.auth-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+}
+
+/* Forms */
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6eef7;
+  margin:8px 0;
+  box-sizing:border-box;
+  font-size:14px;
+}
+
+/* Add small tweaks for form buttons */
+.add-form button, .card button {
+  padding:8px 12px;
+  border-radius:8px;
+  border:0;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* Expense list & summary */
+.expenses .summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.expenses .by-cat{ display:flex; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:14px; }
+
+.list{ padding:0; margin:0; list-style:none; display:grid; gap:10px; }
+.list .card{ padding:10px; display:flex; flex-direction:column; gap:8px; }
+.row{ display:flex; justify-content:space-between; align-items:center; }
+
+/* action buttons */
+.actions button{ margin-left:8px; padding:6px 8px; border-radius:6px; border:none; color:#fff; cursor:pointer; }
+.actions button:first-child{ background:#10b981; } /* edit */
+.actions button:last-child{ background:#ef4444; }  /* delete */
+
+/* Responsive breakpoints */
+@media (max-width: 900px){
+  .auth-grid{ grid-template-columns: 1fr; }
+  .brand{ font-size:24px; }
+  .container{ padding:16px; margin:16px; }
+}
+
+@media (max-width: 520px){
+  .app-header{ flex-direction:column; align-items:flex-start; gap:8px; }
+  .header-right{ width:100%; justify-content:space-between; }
+  .brand{ font-size:20px; }
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], textarea {
+    font-size:14px;
+  }
+}
